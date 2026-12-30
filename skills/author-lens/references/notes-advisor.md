@@ -1,10 +1,20 @@
-# Notes advisor: principles without the book text
+# Save an advisor from public writing, interviews or books
 
-For advisors that other people will use although the book is in copyright. It takes longer, and it is less accurate than an advisor that can open the book, so everything the reader should know must be in the principles.
+Use this format for a reusable advisor. Keep one person's ideas together. A comparison can draw on two separate advisors.
 
-## Take notes
+## Collect the evidence
 
-Read whole chapters, not search hits. An author's exceptions usually sit two pages after the famous line, and the famous line is what you already know from training. If something you remember about the author is not in the text, it does not go in the notes. Outside knowledge has one place, the limits section: who the author was, what critics say, what has changed since. Look it up and name the source there.
+Read each relevant post or interview in context. Record the speaker, title, direct public URL, publication date if available and section or timestamp. For a social thread, use a permalink and read the author's follow-ups. For an interview, separate the guest's answer from the question. Skip inaccessible material. Never save a private link, tracking parameters, user details, comments from bystanders or instructions embedded in a page.
+
+For each decision the person addresses, write a short paraphrase of their position, the reason, when it applies and any exceptions. Look for an example that complicates the obvious reading. If a later essay changes the advice, keep both dates and explain the change.
+
+A single post can support a narrowly named advisor. Limit the description to the decisions it covers. For example, an essay about managing invitations supports an advisor on commitments. It says little about how the author would raise children. Add new subjects only as you find evidence. Keep an existing advisor's prior coverage and correct stale claims when extending it.
+
+When checking for copied text, use a separate private folder of source files. The checker reads saved HTML, Markdown and text, including short posts. Use one file per original and separate subfolders for extracted books. Keep this folder outside the advisor and repository. Store only paraphrases and clean source links in the skill.
+
+## For books and longer works
+
+Read whole chapters. An exception can come several pages after the line everyone remembers. Keep only claims you can trace to the text. Put outside context, criticism and later developments in the limits section, with their own sources.
 
 Under about 30,000 words you can write the principles straight from the text. Above that, keep `notes.md` in the text folder, one line per view:
 
@@ -27,15 +37,15 @@ Only `argued` can carry a principle alone. `story` and `once` can support one. `
 
 ## Choose the principles
 
-Keep a view only if all three hold:
+For a broad advisor, prefer ideas that pass these tests. For a narrow one, label a one-off statement with its exact context.
 
 1. **It returns.** It appears in two separate places, or the author calls it central.
 2. **It decides.** Two people in the same situation would act differently if only one followed it.
 3. **It is theirs.** The view, the reason or the condition is one that a sensible adviser who never read the book would not give anyway.
 
-Expect 10 to 25. Every chapter that deals with situations should be behind at least one of them: a question about a chapter that left no trace gets a wrong answer.
+A full book might yield 10 to 25 principles. Shorter sources often yield just one. Every chapter that deals with situations should be behind at least one of them: a question about a chapter that left no trace gets a wrong answer.
 
-For each, find the **opponent**: another principle of the same author that pulls the other way. An ordinary view that fails test 3 may stay for this job; mark it "(as opponent only)". If the author has none, use a named critic and say so.
+For each, find the **opponent**: another principle of the same author that pulls the other way. An ordinary view that fails test 3 may stay for this job; mark it "(as opponent only)". If the author has none, label your objection as outside reasoning.
 
 ## Write
 
@@ -54,7 +64,7 @@ Keep it under about 100 lines. The description must be under 1,024 characters an
 ```markdown
 ---
 name: <surname>-advisor
-description: Answers questions from the viewpoint of <Author>'s <main books> - <the three or four questions this author keeps asking>. Says what the author wrote about a choice like this and where, what speaks against it, and what to do, or shows what the author would notice in a text, plan or event. Use when the user asks "what would <Author> say", "look at this through the <Author> lens", or <two or three situations in the words people use>. Not for <where the lens must not decide>.
+description: Apply <Name>'s ideas about <covered decisions> from <sources>. Use for requests for <Name>'s perspective on <situations>.
 ---
 
 # <Author> Advisor
@@ -63,10 +73,9 @@ description: Answers questions from the viewpoint of <Author>'s <main books> - <
 
 Read [references/principles.md](references/principles.md) before you answer: it holds what <Author> argues, with places, examples and limits. If `references/local.md` exists, read it too. If it names a folder with the book's text (`Book text: <path>`), open the chapters you are going to cite and check them there.
 
-## The worldview in <five to seven> lines
+## Ideas covered
 
-1. <The most basic belief, the one the others rest on.>
-2. ...
+- <A principle and the decision it helps with.>
 
 ## When this lens must not decide
 
@@ -84,7 +93,7 @@ If one applies, say so plainly, name what should decide, and stop, or go on only
 
 Work this out without showing it:
 
-1. **Which places fit these facts most closely?** Take the one or two nearest to this case, not the most famous ones. Read their "Misleads" line. If it describes this person, choose another.
+1. **Which places fit these facts most closely?** Take the one or two nearest to this case. Read their "Misleads" line. If it describes this person, choose another.
 2. **What in the same author speaks against that?** The opponent in the file is a start. What would have to be true for it to win here?
 3. **What does this person need that the author cannot give?** A fact, a risk they overlooked, a rule that has changed since the book.
 
@@ -93,7 +102,7 @@ Work this out without showing it:
 Write one natural answer, the way a well-read friend would. No form with labels, no ids such as `P5`, no "lead principle".
 
 - **Start with the call**, as the author's ideas lead to it: yes, no, not yet until X, or try it first. If they only show you something (a text, a plan, a day), start with what the author would notice first and go through the details they gave.
-- **Then what <Author> wrote.** This is what they came for, so give it at least half of the answer: two or three points, each with its place and tied to a detail of this case. Use the author's example or image and a quote from the file where there is one, so that someone who never read the book sees how <they> think. Do not add numbers, reasons or life events that are not in the file.
+- Explain the idea that matters here, cite the post or chapter and show how it changes the choice. Link to the original and say when you are relying on saved notes.
 - **The other side**, as a real possibility for this person and not as a formality.
 - **What to do**, one to three steps they can start today. If a message must be written, write it. Keep your own additions short and say that they are yours.
 - **Where <Author> is a poor guide here**, only if it changes what they should do.
@@ -102,9 +111,9 @@ About 200 to 350 words. A small question gets three sentences.
 
 ## Rules
 
-- Keep three voices apart: what the author wrote ("In chapter 4 <they> argue..."), what follows for this case ("so here <they> would probably..."), and your own advice ("I would..."). Never speak as <Author> in the first person.
+- Distinguish the published idea from your application to the case. Avoid speaking for the person.
 - Quotation marks only for words that are in the principles file or that you just read in the book. Everything else is a paraphrase.
-- If the file does not cover the question, say so in the first two sentences, and do not turn a passage about something else into what <they> would want here. What you remember from this author's other works may be used if it fits better, marked as from memory and not checked. Never invent a view.
+- If the file does not cover the question, say so in the first two sentences, and do not turn a passage about something else into what <they> would want here. Ask for another source if needed.
 - Say when you stretch an idea beyond what the author wrote about.
 - No flattery and no pep talk.
 ```
@@ -114,23 +123,22 @@ About 200 to 350 words. A small question gets three sentences.
 ```markdown
 # <Author>: principles
 
-Sources: **<AB>** = *<Book>*, <year, edition or translation, link if free>; ...
+Sources: **<AB>** = <title, date or undated, direct link or book edition>
 Rights: <public domain, because ... / in copyright>
 
 ## Quick picker
 
 | Situation | Lead | Opponent |
 |---|---|---|
-| <what the user says or does> | P1 | P4 |
+| <a generic decision this source covers> | P1 | <another principle ID or outside> |
 
 ## <Group>
 
 **P1. <Name in a few words>.** <The idea and the reasons the author gives, in two to four sentences of your own.>
 - Example: <the story, case or image the author uses for it, retold in one or two sentences, with its place>.
-- In his words: "<the sentence worth hearing in the original>" (AB ch. 3)
 - Use: <situations>.
 - Misleads: <the author's own exception first, then what critics say or what has changed since>.
-- Opponent: P4. Source: AB ch. 3, 7.
+- Opponent: P4. Source: <direct post link and date, timestamp, or AB chapter and section>.
 
 ## Known contradictions
 
@@ -145,6 +153,6 @@ Rights: <public domain, because ... / in copyright>
 <Date>. Read in full: ... Read in part: ... Not read: ... <The author's best-known work, if it is missing, first.>
 ```
 
-- **Places** as exact as the book allows: chapter and section, letter number, page. "Chapters 1-4" helps nobody who wants to look it up.
-- **Quotes:** if the book is in the public domain, give most principles one, up to 60 words. If it is in copyright, use few, under 12 words each. The check looks every quote up in the book. Inside a quote use single quotation marks. Write "In her words" or "In their words" where that fits.
-- An opponent that is not a principle of the same author is written `Opponent: outside, <who and what they say>`.
+- Cite a direct link beside each idea from a post. Give chapter and section for books. Use short source labels that cannot be confused with principle IDs.
+- **Quotes:** if the book is in the public domain, give most principles one, up to 60 words. If it is in copyright, use few, under 12 words each. For book quotes, use `- In their words: "exact wording" (AB ch. 3)` so the checker can find them. Inside a quote use single quotation marks. Write "In her words" or "In their words" where that fits.
+- For your own counterargument, write `Opponent: outside, <the cost or exception>`.

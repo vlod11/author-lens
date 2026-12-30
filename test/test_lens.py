@@ -202,6 +202,45 @@ class Check(unittest.TestCase):
 
     def test_good_advisor_passes(self):
         self.assertEqual(self.problems("--public").strip(), "ok")
+        self.write(skill=SKILL.replace("Not written or approved by the author.", "It has no author endorsement."))
+        self.assertEqual(self.problems("--public").strip(), "ok")
+
+    def test_posts_without_books(self):
+        (self.source / "01.txt").unlink()
+        (self.source / "post.HTML").write_text(
+            "<article><p>Learning by <em>doing</em> helps.</p></article>"
+            "<script>words from a script</script>", encoding="utf-8")
+        self.write(principles=PRINCIPLES.replace("Decide what", 'In her words: "Learning by doing helps". Decide what'))
+        self.assertEqual(self.problems("--public").strip(), "ok")
+        self.write(principles=PRINCIPLES.replace("Decide what", 'In her words: "words from a script". Decide what'))
+        self.assertIn("quote is not in", self.problems("--public"))
+
+    def test_mixed_sources_catch_copied_posts(self):
+        posts = self.source / "posts"
+        posts.mkdir()
+        sentence = "The best day to try a new route is when you have plenty of time"
+        self.write(principles=PRINCIPLES.replace("Decide what", f"{sentence}. Decide what"))
+        for extension in (".md", ".markdown", ".html"):
+            with self.subTest(extension=extension):
+                post = posts / ("essay" + extension)
+                post.write_text(sentence, encoding="utf-8")
+                self.assertIn("same words as", self.problems("--public"))
+                post.unlink()
+
+    def test_empty_post_and_generated_index_do_not_pass(self):
+        (self.source / "01.txt").unlink()
+        (self.source / "index.md").write_text("# A book\n| File | Title | Words |\n", encoding="utf-8")
+        (self.source / "post.html").write_text("<script>tracking()</script>", encoding="utf-8")
+        self.assertIn("no extracted text", self.problems("--public"))
+
+    def test_public_rejects_raw_pages_and_private_links(self):
+        self.write(principles=PRINCIPLES.replace("AB ch. 1", "https://example.org/a?token=sample"))
+        (self.advisor / "references" / "post.html").write_text("<p>A post</p>", encoding="utf-8")
+        report = self.problems("--public")
+        self.assertIn("possibly private link", report)
+        self.assertNotIn("token=sample", report)
+        self.assertIn("post.html", report)
+        self.assertEqual(self.problems().strip(), "ok")
 
     def test_copied_text(self):
         self.write(principles=PRINCIPLES.replace("Decide what", f"{SENTENCE.replace(' that', ', that')}. Decide what"))

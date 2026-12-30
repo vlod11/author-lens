@@ -1,7 +1,7 @@
 {
   "name": "author-lens",
-  "version": "0.1.0",
-  "description": "Turns a book your AI does not know into an advisor you can ask. Answers come with chapter, quote and the other side. Includes a ready example.",
+  "version": "0.2.0",
+  "description": "Bring a decision and name someone whose judgment you trust. Get advice grounded in their public posts, interviews or books, with sources and the strongest case for choosing differently.",
   "author": { "name": "vlod11" },
   "repository": "https://github.com/vlod11/author-lens",
   "license": "MIT",

@@ -1,22 +1,24 @@
-# author-lens
+# Author Lens
 
-An [Agent Skill](https://agentskills.io) that turns a book into an advisor you can ask. You describe your situation, and it tells you what the author wrote about cases like yours, in which chapter, what speaks against it, and what to do next.
+**What would someone you admire do in your situation?**
 
-It is made for books your AI does **not** already know: new, specialised, old and forgotten, or not in English. For famous ones, just ask your AI. The skill checks this first and tells you.
+Describe a decision you're facing and name a person whose judgment you trust. Author Lens is an AI skill that finds what they've written or said about similar choices and applies it to yours. You can ask about one person or compare several.
 
-## Example
+You can start with just a question. Your AI assistant can look up public posts, essays and interviews, follow links you give it, or use a book you own.
 
-From the included advisor, based on Charles Phelps Cushing's *If You Don't Write Fiction* (1920), a freelancer's account of his first years. Cuts are marked with [...]:
+## One decision, two perspectives
 
-> **You:** I moved from Tulsa to Brooklyn four months ago to write features, and I've been pitching stories about the odd shops and characters I find around the city. Editors who bought from me when I lived in Oklahoma now say no to everything, usually with something nice about the writing. I'm thinking I need to get deeper into the neighborhoods and find the really hidden stuff. Is that the right move?
->
-> **Advisor:** Probably not. Cushing would say you're digging in the wrong place, not failing to dig deep enough. [...]
->
-> **Chapter 6** is your chapter. From Kansas City, he had sold western pieces to New York papers by post. Then he moved to New York, wrote about New York, and sold nothing for two months. Finally he sent the *Sun*'s Sunday editor a piece about a woman who ran a bird shop and begged to know what was wrong. The reply: "Well enough written ... but Miss Virginia has been done too many times before." [...]
->
-> **The other side:** Cushing later made his living in New York, so the city isn't closed to you. [...]
->
-> 1. Pause the Brooklyn hunt and pitch three Oklahoma stories to the editors who bought before. [...]
+> A friend wants me to co-host a weekly podcast. I'd love the conversations, but I'd be doing all the editing. I hate editing, and Thursday is my only free evening. Should I say yes? How would Mark Manson and Derek Sivers look at this?
+
+**I'd offer to record one episode together and leave the weekly commitment open.**
+
+**Mark Manson** asks which difficult parts of a goal you're willing to live with. Imagine episode 20. Your friend has gone home and you still have two hours of audio to cut. Would you want that job every Thursday? [The Most Important Question of Your Life](https://markmanson.net/question)
+
+**Derek Sivers** draws a distinction between having too few opportunities and having too many commitments. If you're trying to break into radio, a first episode could be worth a Thursday. If you're already stretched thin, even a great conversation costs you your only free night. [When to say yes](https://sive.rs/hyn)
+
+**Try this.** Ask your friend to split the editing for the pilot. After the first episode, look at how long it took and decide whether you'd give up that much of every Thursday.
+
+The recommendation is an interpretation of two essays. Neither writer is involved in this project.
 
 ## Install
 
@@ -33,27 +35,37 @@ Or as a Claude Code plugin:
 
 Or copy the folders from `skills/` to where your agent keeps skills, for example `~/.claude/skills/` or `~/.codex/skills/`.
 
-Then ask:
+## Try it
 
-- "Make an advisor from this book: ~/books/the-canadian-girl-at-work.epub"
-- "What would Cushing say about leaving my job after one good month of freelancing?"
+- “My friend is upset that I won't help her move again. How would Mark Manson think about what I owe her?”
+- “I'm just starting out as a photographer. Should I take a job I'm lukewarm about? Use Derek Sivers's public posts.”
+- “What would Paul Graham change about my team's meeting schedule? Link the essays you used.”
+- “Save an advisor based on these three interviews so I can ask it about other decisions later.”
 
-Building needs Python 3.9 or newer. EPUB, FB2, HTML, TXT and Markdown work without anything else. PDF needs `pdftotext` or `pypdf`; MOBI, AZW3 and DOCX need [Calibre](https://calibre-ebook.com). Using a finished advisor needs nothing.
+Ask in an agent that supports [Agent Skills](https://agentskills.io). To look up new sources, the agent needs web access. Offline, you can paste a passage, provide files or use the included [notes on six essays](skills/author-lens/references/public-posts.md). If the sources say too little, the skill asks for more evidence. It can't tell you anyone's private thoughts.
 
-## Two kinds of advisor
+## How it works
 
-| | Book advisor | Notes advisor |
-|---|---|---|
-| For | You, or everyone if the book is in the public domain | Sharing an advisor for a book in copyright |
-| Holds | A map of the book: which chapter helps with what, contradictions, limits. It opens your copy of the text and quotes from it | 10 to 25 paraphrased principles, each with its place, example, limit and counter-argument. No book text |
-| Time to build | A few minutes for a short book | About 10 minutes for a short book |
-| Test (recommended) | About 10 minutes, 25 short sessions | The same |
+The agent checks who said what, looks for exceptions and weighs the strongest reason to choose differently. The answer should tell you what fact would change the recommendation and give you a practical next step. For professional or safety decisions, use qualified help.
 
-Both say what they must not decide (law, medicine, danger and whatever is outdated or harmful in that author), and neither speaks as the author.
+A one-off question needs no Python or saved advisor. If you want to reuse someone's ideas, ask the agent to build a skill from [posts and other sources](skills/author-lens/references/notes-advisor.md) or [a book](skills/author-lens/references/build-from-books.md). You can try the included [Cushing advisor](skills/cushing-freelance-advisor/SKILL.md) with “I've sold one article. Should I quit my job to freelance?”
 
-## Does it work?
+The optional checker and book extractor use Python 3.9 or newer. EPUB, FB2, HTML, TXT and Markdown work with the standard library. PDF needs `pdftotext` or `pypdf`. MOBI, AZW3 and DOCX need [Calibre](https://calibre-ebook.com).
 
-For each book, a separate session read it and wrote questions with an answer key, and another one marked the answers against the book. "Right" means the author's real position, including its main exception.
+## Privacy and sharing
+
+Your agent and model provider can see what you give them. The skill instructs the agent to search by public name and general topic, leave identifying details out of queries and keep personal stories out of saved advisors. The Python helper reads local files. Your agent handles web access.
+
+Use material you have permission to read. A public post can still be copyrighted. Share your own paraphrases and links. Keep private books, source files and notes outside public repositories. See [publishing an advisor](skills/author-lens/references/publishing.md).
+
+## What we tested
+
+The skill includes examples for comparing two people, asking about a decision without a book and saving an advisor from posts. The Python tests check file handling, copied text and some common privacy mistakes.
+
+<details>
+<summary>Earlier experiments with books</summary>
+
+These earlier tests measured whether an answer matched a book, including its main exception. They tell us little about the quality of a life decision or how well web search works. The same model (Claude Opus 5.6) wrote the questions, answered and graded them in separate sessions.
 
 | Right answers | AI alone | Advisor | AI with the book file |
 |---|---|---|---|
@@ -61,25 +73,13 @@ For each book, a separate session read it and wrote questions with an answer key
 | The same advisor, 8 other questions | 0 | **6**, the other 2 partly right | not run |
 | Notes advisor, *If You Don't Write Fiction* (1920), 12 questions | 3 | **9** | 12 |
 
-What this also shows:
+Giving the model the whole book also scored 12/12 on both original sets. On two better-known works, an earlier advisor lost all 24 blind comparisons against the model alone. With the texts available, the Seneca advisor lost 10 of 12 and the 1902 business book advisor won 9 of 12. Both advisors were left out. The Cushing advisor has since been corrected and hasn't been graded again.
 
-- **Handing your AI the book file works as well as a book advisor.** The advisor saves you from doing it each time, comes up when you mention the author, and warns you where the book is outdated.
-- **For famous authors it helps little or not at all.** An earlier version lost all 24 blind comparisons with the AI alone, on Seneca's dialogues and a well-known business book of 1902. With the book's text at hand, Seneca still lost 10 of 12, while the business book won 9 of 12. We left both out.
-- The mistakes found in the two advisors have been corrected since. The Cushing advisor has not been marked again.
-- Questions, answers and marks all came from one AI model (Claude Opus 5.6), on two short books. People have not tested it yet.
+The included example uses Charles Phelps Cushing's 1920 book *If You Don't Write Fiction*. [Project Gutenberg edition](https://www.gutenberg.org/ebooks/26557)
 
-## Books and rights
+</details>
 
-- Use books you own or that are in the public domain. The skill does not look for pirated copies and stops at copy protection.
-- Your agent reads the book, so its text goes to your model provider.
-- A private advisor points to the book text on your computer. Do not share that folder unless the book is in the public domain. Before you publish an advisor, read [publishing.md](skills/author-lens/references/publishing.md), above all for living authors.
-- The example is based on the [Project Gutenberg text](https://www.gutenberg.org/ebooks/26557) of Cushing's book, which is in the public domain in the United States. It was not written, approved or checked by him.
-
-An advisor is a way to think a choice through. It is not legal, medical or financial advice, and not therapy.
-
-If you want an AI that talks like a famous person, [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) does that.
-
-## Tests
+### Run the tests
 
 ```sh
 python -m unittest discover -s test
