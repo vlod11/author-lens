@@ -1,0 +1,12 @@
+__pycache__/
+.DS_Store
+evals/results/
+# Books, extracted text and personal notes never belong in this repository
+*.epub
+*.mobi
+*.azw3
+*.fb2
+*.pdf
+*-work/
+notes.md
+**/references/local.md

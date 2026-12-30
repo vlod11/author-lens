@@ -1,0 +1,9 @@
+{
+  "name": "author-lens",
+  "version": "0.1.0",
+  "description": "Turns a book your AI does not know into an advisor you can ask. Answers come with chapter, quote and the other side. Includes a ready example.",
+  "author": { "name": "vlod11" },
+  "repository": "https://github.com/vlod11/author-lens",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "codex", "books", "advisor", "decision-making", "mental-models"]
+}
