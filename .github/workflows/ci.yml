@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The oldest version the README promises, then a current one.
-          - { os: ubuntu-latest, python: "3.9" }
+          # The oldest version the README promises, then a current one. Newer Ubuntu images have no Python 3.9.
+          - { os: ubuntu-24.04, python: "3.9" }
           - { os: ubuntu-latest, python: "3.13" }
           - { os: windows-latest, python: "3.13" }
     runs-on: ${{ matrix.os }}
